@@ -703,3 +703,6 @@ body.menu-open { overflow: hidden; }
 /* footer headline emphasis + film tag clear of the play button */
 .site-footer .display-l em, .site-footer .h2 em { color: var(--mint-300); }
 .film.media .media__tag { left: auto; right: 16px; }
+
+/* pillar text stays above the hover panel */
+.pillar__body > * { position: relative; z-index: 1; }
