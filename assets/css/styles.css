@@ -699,3 +699,7 @@ body.menu-open { overflow: hidden; }
 }
 @keyframes vt-out { to { opacity: 0; transform: translateY(-14px); } }
 @keyframes vt-in { from { opacity: 0; transform: translateY(18px); } }
+
+/* footer headline emphasis + film tag clear of the play button */
+.site-footer .display-l em, .site-footer .h2 em { color: var(--mint-300); }
+.film.media .media__tag { left: auto; right: 16px; }
