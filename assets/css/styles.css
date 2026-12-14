@@ -676,7 +676,7 @@ body.menu-open { overflow: hidden; }
 .pm__portrait { position: relative; border-radius: 999px 999px var(--radius) var(--radius); overflow: hidden; background: var(--mint-200); aspect-ratio: 1 / 1.12; }
 .pm__portrait::before { content: ""; position: absolute; inset: 9% 9% auto 9%; aspect-ratio: 1; border-radius: 50%; border: 1px solid rgba(15, 107, 58, 0.28); animation: breathe-ring 10s var(--ease-io) infinite; }
 @keyframes breathe-ring { 0%, 100% { transform: scale(0.94); } 50% { transform: scale(1.05); } }
-.pm__portrait img { position: relative; width: 100%; height: 100%; object-fit: cover; object-position: center 12%; mix-blend-mode: multiply; }
+.pm__portrait img { position: relative; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; }
 .js .pm__portrait[data-reveal] { clip-path: inset(100% 0 0 0); opacity: 1; transform: none; transition: clip-path 1.5s var(--ease); }
 .js .pm__portrait[data-reveal].is-in { clip-path: inset(0 0 0 0); }
 .pm__name { display: flex; flex-wrap: wrap; gap: 6px 18px; align-items: baseline; justify-content: space-between; margin-top: 18px; padding-bottom: 14px; border-bottom: 1px solid var(--line-strong); }
@@ -706,3 +706,55 @@ body.menu-open { overflow: hidden; }
 
 /* pillar text stays above the hover panel */
 .pillar__body > * { position: relative; z-index: 1; }
+
+/* ---------- hero credentials: Prime Minister + Australia, above the fold ---------- */
+.hero__creds { display: grid; gap: 12px; width: 100%; }
+@media (min-width: 900px) { .hero__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 500px); } .hero__creds { align-self: start; } }
+.cred { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 16px; align-items: center; padding: 12px 16px 12px 12px; border-radius: var(--radius); background: var(--white); border: 1px solid var(--line); box-shadow: 0 24px 40px -34px rgba(11, 20, 17, 0.45); transition: transform 0.6s var(--ease), box-shadow 0.6s var(--ease), border-color 0.4s; }
+.cred__img { position: relative; width: 68px; height: 68px; border-radius: 50%; overflow: hidden; background: var(--mint-100); flex: none; }
+.cred__img img { width: 100%; height: 100%; object-fit: cover; }
+.cred__img::after { content: ""; position: absolute; inset: 0; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(11, 20, 17, 0.12); }
+.cred__img--mark { display: grid; place-items: center; align-content: center; gap: 5px; background: var(--ink); color: var(--mint-100); font-family: var(--f-mono); font-size: 0.72rem; letter-spacing: 0.14em; }
+.cred__img--mark b { font-weight: 500; line-height: 1; }
+.cred__img--mark i { width: 22px; height: 1px; background: var(--mint-300); }
+.cred__text { display: grid; gap: 5px; }
+.cred__text .mono { color: var(--green); font-size: 0.66rem; letter-spacing: 0.12em; }
+.cred__text strong { font-family: var(--f-display); font-weight: 400; font-size: clamp(1.08rem, 1.35vw, 1.24rem); line-height: 1.2; letter-spacing: -0.012em; }
+.cred__go { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--line-strong); color: var(--ink); transition: background 0.4s, color 0.4s, border-color 0.4s; }
+.cred__go svg { width: 14px; height: 14px; transition: transform 0.5s var(--ease); }
+@media (hover: hover) {
+  .cred:hover { transform: translateY(-3px); border-color: var(--mint-300); box-shadow: 0 30px 44px -30px rgba(11, 20, 17, 0.5); }
+  .cred:hover .cred__go { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .cred:hover .cred__go svg { transform: translateY(3px); }
+}
+.hero__facts--row { margin-top: clamp(26px, 3.4vw, 44px); }
+@media (min-width: 900px) {
+  .hero__facts--row { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 40px; border-top: 0; }
+  .hero__facts--row li { border-top: 1px solid var(--line-strong); }
+  .hero__facts--row li span:last-child { text-align: right; }
+}
+
+/* ---------- Prime Minister section, when it leads the page ---------- */
+.pm-section .section-head .display-l { max-width: 17ch !important; }
+
+/* ---------- Australia–India block ---------- */
+.aus { display: grid; gap: clamp(32px, 5vw, 80px); align-items: start; }
+@media (min-width: 900px) { .aus { grid-template-columns: minmax(0, 0.62fr) minmax(0, 1.38fr); } }
+.aus__doc { max-width: 380px; }
+.aus__label { color: var(--mint-300); }
+.aus__brings { font-family: var(--f-display); font-weight: 350; font-size: clamp(1.3rem, 2.1vw, 1.8rem); line-height: 1.24; letter-spacing: -0.014em; max-width: 30ch; }
+.aus__brings em { color: var(--mint-300); }
+.gap-s { display: grid; gap: 14px; }
+@media (hover: none) { .aus__doc .doc__paper::after, .pm__docs .doc__paper::after { opacity: 1; transform: none; } }
+
+/* ---------- timeline figures open in the viewer ---------- */
+.htl__item figure { position: relative; }
+.fig-open { display: block; width: 100%; height: 100%; cursor: zoom-in; }
+.fig-open::after { content: "Open"; position: absolute; right: 10px; bottom: 10px; padding: 7px 12px; border-radius: 999px; background: var(--ink); color: #fff; font-family: var(--f-mono); font-size: 0.62rem; letter-spacing: 0.12em; text-transform: uppercase; }
+.fig-open:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
+
+/* ---------- footer: registration line opens the certificate ---------- */
+.footer__cert { font: inherit; letter-spacing: inherit; text-transform: inherit; color: inherit; text-decoration: underline; text-decoration-color: rgba(228, 241, 234, 0.35); text-underline-offset: 4px; transition: text-decoration-color 0.3s, color 0.3s; }
+.footer__cert:hover { color: #fff; text-decoration-color: currentColor; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (max-width: 899px) { .hero__creds { order: -1; } }
