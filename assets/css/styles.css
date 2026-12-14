@@ -719,7 +719,7 @@ body.menu-open { overflow: hidden; }
 .cred__img--mark i { width: 22px; height: 1px; background: var(--mint-300); }
 .cred__text { display: grid; gap: 5px; }
 .cred__text .mono { color: var(--green); font-size: 0.7rem; letter-spacing: 0.1em; }
-.cred__text strong { font-family: var(--f-display); font-weight: 400; font-size: clamp(1.08rem, 1.35vw, 1.24rem); line-height: 1.3; letter-spacing: -0.012em; }
+.cred__text strong { font-family: var(--f-display); font-weight: 400; font-size: clamp(1.08rem, 1.35vw, 1.24rem); line-height: 1.35; letter-spacing: -0.012em; }
 .cred__go { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--line-strong); color: var(--ink); transition: background 0.4s, color 0.4s, border-color 0.4s; }
 .cred__go svg { width: 14px; height: 14px; transition: transform 0.5s var(--ease); }
 @media (hover: hover) {
@@ -782,13 +782,11 @@ body.menu-open { overflow: hidden; }
 .hero__reel::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(11, 20, 17, 0.34) 0%, rgba(11, 20, 17, 0) 30%, rgba(11, 20, 17, 0) 58%, rgba(11, 20, 17, 0.66) 100%); pointer-events: none; }
 .hero__reel-tag, .hero__reel-open { position: absolute; z-index: 1; display: inline-flex; align-items: center; gap: 9px; color: #fff; }
 .hero__reel-tag { left: 16px; top: 14px; font-family: var(--f-mono); font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; }
-.hero__reel-tag i { width: 7px; height: 7px; border-radius: 50%; background: #fff; animation: reelDot 2.4s var(--ease-io) infinite; }
-@keyframes reelDot { 50% { opacity: 0.35; } }
+.hero__reel-tag i { width: 7px; height: 7px; border-radius: 50%; background: #fff; }
 .hero__reel-open { right: 12px; bottom: 12px; padding: 7px 16px 7px 7px; border-radius: 999px; background: rgba(255, 255, 255, 0.16); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); font-size: 0.86rem; font-weight: 500; transition: background 0.4s; }
 .hero__reel-open i { width: 28px; height: 28px; border-radius: 50%; background: #fff; display: grid; place-items: center; }
-.hero__reel-open i::before { content: ""; border-left: 8px solid var(--ink); border-top: 5px solid transparent; border-bottom: 5px solid transparent; margin-left: 2px; }
+.hero__reel-open i::before { content: ""; width: 8px; height: 10px; background: var(--ink); clip-path: polygon(0 0, 100% 50%, 0 100%); margin-left: 2px; }
 @media (hover: hover) { .hero__reel:hover video { transform: scale(1.04); filter: none; } .hero__reel:hover .hero__reel-open { background: rgba(255, 255, 255, 0.3); } }
-@media (prefers-reduced-motion: reduce) { .hero__reel-tag i { animation: none; } }
 @media (min-width: 900px) and (max-width: 1179px) { .hero__reel { max-width: 620px; } }
 @media (min-width: 1180px) {
   .hero__head { grid-template-columns: minmax(0, 1fr) var(--hero-col); align-items: end; }
