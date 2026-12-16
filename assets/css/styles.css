@@ -763,10 +763,14 @@ body.menu-open { overflow: hidden; }
 /* ---------- round 3: 2026 film first, principal partner ---------- */
 @media (min-width: 620px) { .films--four { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 1100px) { .films--four { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-.band__partner { display: grid; gap: 4px; padding-top: 18px; border-top: 1px solid var(--line-strong); }
+.band__partner { display: flex; flex-wrap: wrap; gap: 16px 22px; align-items: center; padding-top: 22px; border-top: 1px solid var(--line-strong); }
+.band__partner-text { display: grid; gap: 4px; flex: 1 1 200px; }
+.band__logo { flex: none; display: block; width: 190px; padding: 14px 16px; border-radius: var(--radius-sm); background: #fff; }
+.band__logo img, .partner__logo img { display: block; width: 100%; height: auto; }
+.partner__logo { display: block; width: min(100%, 300px); }
 .band__partner .mono { color: var(--green); font-size: 0.7rem; letter-spacing: 0.1em; }
 .band__partner strong { font-family: var(--f-display); font-weight: 400; font-size: clamp(1.3rem, 1.9vw, 1.65rem); line-height: 1.25; letter-spacing: -0.012em; }
-.band__partner span:last-child { color: var(--ink-soft); font-size: 0.95rem; }
+.band__partner-text > span:last-child { color: var(--ink-soft); font-size: 0.95rem; }
 .partner { display: grid; gap: 18px; padding: clamp(24px, 3vw, 44px); border-radius: var(--radius); background: var(--white); border: 1px solid var(--line); }
 .partner > p:not(.eyebrow) { color: var(--ink-soft); max-width: 64ch; }
 @media (min-width: 900px) {
@@ -794,3 +798,10 @@ body.menu-open { overflow: hidden; }
   .hero__reel { aspect-ratio: 3 / 2; }
   .hero__grid { grid-template-columns: minmax(0, 1fr) var(--hero-col); }
 }
+
+/* posters: always whole, never cropped */
+.posters { display: grid; gap: 22px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (min-width: 760px) { .posters { grid-template-columns: repeat(auto-fill, minmax(260px, 340px)); gap: 28px; } }
+.doc--poster .doc__paper { aspect-ratio: 2 / 3; }
+.doc--poster .doc__paper img { object-fit: contain; }
+.doc--poster .doc__paper::after { content: "View poster"; }
